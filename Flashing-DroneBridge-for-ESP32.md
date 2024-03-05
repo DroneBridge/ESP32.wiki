@@ -7,8 +7,11 @@
 
 ## Online Serial Flasher
 This options requires no download of any additional tool and works on all platforms. However, it requires you to use Microsoft Edge or Chrome.  
+For detailed instructions on the web-based tool [please refer to this page](https://learn.adafruit.com/adafruit-magtag/web-serial-esptool).  
 
-TBD
+1. Navigate to: [https://adafruit.github.io/Adafruit_WebSerial_ESPTool/](https://adafruit.github.io/Adafruit_WebSerial_ESPTool/)
+2. Select 115200 as the baud rate (top right corner) and connect to the ESP32 serial device (e.g. COM4)
+3. TBD
 
 ## ESP-Tool (GUI - Windows only)
 TBD
