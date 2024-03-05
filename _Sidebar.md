@@ -1,3 +1,4 @@
+# Setup Guide
 1. [Select supported hardware](https://github.com/DroneBridge/ESP32/wiki/Supported-Hardware)
 2. [Wire to the flight controller](https://github.com/DroneBridge/ESP32/wiki/Wiring-Instructions)
 3. [Install firmware](https://github.com/DroneBridge/ESP32/wiki/Flashing-DroneBridge-for-ESP32)
