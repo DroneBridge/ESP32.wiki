@@ -1,14 +1,13 @@
-# Supported Hardware
-
+# General
 Since there are so many options to choose from only a small amount of boards can officially be supported.
 
-## Officially supported boards
+# Officially supported boards
 The following boards are officially supported and only these boards will receive support by the developer team.
 
 * [Seeed XIAO ESP32C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html)
 * Custom ready to use board coming soon (also based on XIAO ESP32C3)
 
-## Unofficially supported options
+# Unofficially supported options
 
 The following ESP32 chips are supported:
 * ESP32
