@@ -9,7 +9,8 @@ Any serial monitor application will work, however for ease of use I do recommend
 ## Steps
 1. Connect the ESP32 board to your computer (USB or serial to USB adapter)
 2. Go to [ESPHome WebTools](https://esphome.github.io/esp-web-tools/) using Chrome or Edge as a browser
-3. Under "Try a live demo" Click connect and select the serial device that represents your ESP32 board
+3. Under "Try a live demo" Click connect and select the serial device that represents your ESP32 board  
+_The button will be invisible if your browser is not Chrome-based_
 4. Select Logs & Console
 5. Click "Reset Device" on the bottom right corner to trigger a reboot an start logging
 
