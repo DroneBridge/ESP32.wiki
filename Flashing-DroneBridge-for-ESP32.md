@@ -7,11 +7,19 @@
 
 ## Online Serial Flasher
 This options requires no download of any additional tool and works on all platforms. However, it requires you to use Microsoft Edge or Chrome.  
-For detailed instructions on the web-based tool [please refer to this page](https://learn.adafruit.com/adafruit-magtag/web-serial-esptool).  
+For detailed instructions on the web-based tool [please refer to this page](https://espressif.github.io/esptool-js/docs/index.html).  
 
-1. Navigate to: [https://adafruit.github.io/Adafruit_WebSerial_ESPTool/](https://adafruit.github.io/Adafruit_WebSerial_ESPTool/)
-2. Select 115200 as the baud rate (top right corner) and connect to the ESP32 serial device (e.g. COM4)
-3. TBD
+1. Navigate to [esptool-js](https://espressif.github.io/esptool-js/) using a Chrome-based browser like e.g Google Chrome or Microsoft Edge
+2. Connect to the ESP32 serial device by clicking "Connect" and then selecting the previously determined serial device (e.g. COM4). The console should now show some output
+3. Click "Erase Flash" and wait for it to finish (Chip erase completed ...)  
+_This step may not be necessary for every new release but it prevents issues when updating the firmware to a newer version_
+4. Click "Add file" till you have 4 entries
+5. Upload the files `bootloader.bin`, `db_esp32.bin`, `partition-table.bin` and `www.bin` each into one entry
+6. Specify the address for each entry according to the `flash_args` file that came with the release.
+7. Click "Program" in order to flash/install the firmware to your ESP32 module  
+An example is given here for release v1.4:  
+<img src="https://github.com/DroneBridge/ESP32/assets/24637325/98c00a20-f355-419c-b382-ebf7de634e43" width="800">
+
 
 ## ESP-Tool (console)
 
@@ -26,4 +34,5 @@ TBD
 
 # Unofficially Supported Boards
 
-Run the command specified with the release binary and for your board using `esptool.py` erase the flash first running `esptool.py -p <port> erase_flash`
+Run the command specified with the release binary and for your board using `esptool.py` erase the flash first by running `esptool.py -p <port> erase_flash`.
+Alternatively, you can follow the guide for the web-based serial flasher.
