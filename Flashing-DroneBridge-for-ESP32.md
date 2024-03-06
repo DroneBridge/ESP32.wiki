@@ -1,4 +1,11 @@
-# Officially Supported Boards
+# General
+You have three options to flash/install DroneBridge for ESP32 to your device.
+
+1. [Use the Online Serial Flasher](#Online-Serial-Flasher)
+2. [Use the official espressif python-based tool esptool.py](#esp-tool-console) 
+3. Windows only: Use flash download tools
+
+In any case go and conduct the following steps first:
 
 1. Connect the ESP32 via USB to your computer
 2. [Determine the serial port number](https://www.pololu.com/docs/0J67/4.5) e.g. via the Windows Device-Manager - in this example it will be COM4
