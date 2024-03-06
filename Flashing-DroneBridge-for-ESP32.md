@@ -24,7 +24,7 @@ _This step may not be necessary for every new release but it prevents issues whe
 5. Upload the files `bootloader.bin`, `db_esp32.bin`, `partition-table.bin` and `www.bin` each into one entry
 6. Specify the address for each entry according to the `flash_args` file that came with the release.
 7. Click "Program" in order to flash/install the firmware to your ESP32 module  
-An example is given here for release v1.4:  
+An example is given here for release v1.4 and an **ESP32C3**:  
 <img src="https://github.com/DroneBridge/ESP32/assets/24637325/98c00a20-f355-419c-b382-ebf7de634e43" width="800">
 
 
@@ -36,8 +36,23 @@ An example is given here for release v1.4:
 4. Run the flashing command that came with the release binaries for the esp32c3. It may look something like:  
 `esptool.py -p (PORT) -b 115200 --before default_reset --after hard_reset --chip esp32c3  write_flash --flash_mode dio --flash_size 2MB --flash_freq 80m 0x0 bootloader.bin 0x8000 partition-table.bin 0x10000 db_esp32.bin 0x110000 www.bin`
 
+[Look here for more detailed information](https://github.com/espressif/esptool)
+
 ## ESP-Tool (GUI - Windows only)
-TBD
+
+1. [Get it here](https://www.espressif.com/en/support/download/other-tools?5)
+2. Erase the flash of the ESP32 before flashing a new release\
+   ![ESP32 erase flash with flash download tools](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/ESP32Flasher_Erase.PNG)
+3. Select the firmware, bootloader & partition table and set everything as specified for your board in the file `flash_args`.  
+**The below options are only valid for ESP32 (not C3)**
+   ```shell
+    0x8000 partition_table/partition-table.bin
+    0x1000 bootloader/bootloader.bin
+    0x10000 db_esp32.bin
+    0x110000 www.bin
+   ```
+   ![ESP download tool configuration](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/ESP32Flasher.png)
+3.  Hit Start and power cycle your ESP32 after flashing
 
 # Unofficially Supported Boards
 
