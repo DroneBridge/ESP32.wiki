@@ -1,6 +1,7 @@
 # Welcome to the DroneBridge for ESP32 wiki!
 
-1. Selecting Hardware
-2. Wiring to your flight controller (or generic UART device)
-4. Flash DroneBridge for ESP32
-3. Configure the Software
+1. [Select supported hardware](https://github.com/DroneBridge/ESP32/wiki/Supported-Hardware)
+2. [Wire to the flight controller](https://github.com/DroneBridge/ESP32/wiki/Wiring-Instructions)
+3. [Install firmware](https://github.com/DroneBridge/ESP32/wiki/Flashing-DroneBridge-for-ESP32)
+4. Configure DroneBridge for ESP32
+5. [Logging & Debugging](https://github.com/DroneBridge/ESP32/wiki/Logging-&-Debugging)
