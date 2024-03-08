@@ -27,7 +27,8 @@ Note the GPIO numbers, board manufacturers often re-number their pins and the nu
 
 # UART Flow Control
 
-To enable flow control you must wire two additional lines RTS and CTS. They cross over just like TX & RX. Any pin of the ESP32 (except for the TX & RX marked pins) can be used for RTS and CTS. Just choose one and make sure your board manufacturer did not connect it to the internal flash or USB port. For the XIAO ESP32C3 board, this means: Do not choose D6 or D7.
+To enable flow control you must wire two additional lines RTS and CTS. They cross over just like TX & RX. Any pin of the ESP32 (except for the TX & RX marked pins) can be used for RTS and CTS. Just choose one and make sure your board manufacturer did not connect it to the internal flash or USB port.  
+**For the XIAO ESP32C3 board, this means: Do not choose D6 or D7.**
 
 ![UART HW flow control](https://github.com/DroneBridge/ESP32/assets/24637325/e3cd58cd-ae4c-41fd-bcfd-e36902d4acbc)
 
