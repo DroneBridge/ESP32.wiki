@@ -3,7 +3,7 @@ You have three options to flash/install DroneBridge for ESP32 to your device.
 
 1. [Use the Online Serial Flasher](#Online-Serial-Flasher)
 2. [Use the official espressif python-based tool esptool.py](#esp-tool-console) 
-3. Windows only: Use flash download tools
+3. [Windows only: Use flash download tools](#esp-tool-gui---windows-only)
 
 In any case go and conduct the following steps first:
 
