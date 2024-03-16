@@ -1,4 +1,4 @@
-## Webinterace
+## Webinterface
 1.  Connect to the wifi `DroneBridge ESP32` with password `dronebridge`
 2.  In your browser type: `dronebridge.local` (Chrome: `http://dronebridge.local`) or `192.168.2.1` into the address bar.
  **You might need to disable the cellular connection to force the browser to use the WiFi connection**
@@ -44,3 +44,10 @@ ESP-NOW enabled. ESP-NOW Mode makes the device invisible for non-ESP-NOW-enabled
 -   `Gateway IP address`: IPv4 address you want the ESP32 access point to have
 
 Most options require a restart/reset of the ESP32 module
+
+# Parameters For Officialy Supported Hardware
+## Official ESP32C3 board HW v1.1 (with flow control)
+`UART TX Pin: 6`  
+`UART RX Pin: 7`  
+`UART RTS Pin: 5`  
+`UART CTS Pin: 4`  
