@@ -4,7 +4,6 @@ DroneBridge for ESP32 expects a UART that is working with `8N1` - this cannot be
 * 8 data bits
 * 1 stop bit
 * Parity disabled
-
 * Baud rate can be configured
 * Flow control can be configured
 
