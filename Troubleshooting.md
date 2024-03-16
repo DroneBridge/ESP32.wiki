@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## The web interface is not loading
 * Try typing the esp32's IP (AP mode it is `http://192.168.2.1`) directly instead of `dronebridge.local`
 * On some Lenovo notebooks you seem to only be able to connect to the ESP32 access points website if you deactivate bluetooth
