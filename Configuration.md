@@ -1,4 +1,4 @@
-## Configuration
+## Webinterace
 1.  Connect to the wifi `DroneBridge ESP32` with password `dronebridge`
 2.  In your browser type: `dronebridge.local` (Chrome: `http://dronebridge.local`) or `192.168.2.1` into the address bar.
  **You might need to disable the cellular connection to force the browser to use the WiFi connection**
@@ -6,16 +6,28 @@
 
 ![DroneBridge for ESP32 web interface](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/dbesp32_webinterface.png)
 
-**Configuration Options:**
--   `ESP32 Mode`
-    -   `Access Point Mode`  
-    ESP32 will create a Wi-Fi Access Point to which other ground control stations can connect to
-    -   `WiFi Client Mode`  
-    ESP32 will connect to the specified WiFi Access Point. After 50 failed connection retries (~60 seconds) the ESP32 will temporarily switch to WiFi Access Point Mode with SSID `Failsafe DroneBridge ESP32` and password `dronebridge`. This mode allows you to check and change the configuration. On reboot, the stored configuration will be loaded.  
-                            In this mode, the ESP32 can connect to WiFi and ESP-NOW (LR-Mode) devices.
-    -   `(In future release) ESP-NOW Access Point Mode`   
-    Launches an access point that is ESP-NOW enabled. ESP-NOW Access Point Mode makes the device invisible for non-ESP-NOW enabled devices. You will not be able to change the config!  
-        You will have to manually erase the flash memory of the ESP32 and re-flash DroneBridge for ESP32 to get back into normal Wi-Fi Mode!
+## Configuration Options
+### ESP32 Mode
+
+#### Access Point Mode
+ESP32 will create a Wi-Fi Access Point to which other ground control stations can connect to.
+
+#### WiFi Client Mode
+ESP32 will connect to the specified WiFi Access Point. After 50 failed connection retries (~60 seconds) the ESP32 will temporarily switch to WiFi Access Point Mode with SSID `Failsafe DroneBridge ESP32` and password `dronebridge`. This mode allows you to check and change the configuration. On reboot, the stored configuration will be loaded. In this mode, the ESP32 can connect to WiFi and ESP-NOW (LR-Mode) devices.
+
+**In case of a UDP connection**, the ground station must send at least one packet (e.g. MAVLink heartbeat etc.) to the UDP port of the ESP32 to register as an endpoint. The ESP32 will then broadcast UDP messages to that packet's origin (port&ip).
+Otherwise, the ESP32 will not be aware of the potential clients. The ESP32 on its own will not simply start broadcasting UDP messages.
+For QGroundControl a Server Address can be specified when setting up a UDP connection. Add the ESP32s IP and port there:
+![grafik](https://github.com/DroneBridge/ESP32/assets/24637325/623bef8a-8784-407d-b087-7f13e9e510a3)
+
+
+#### ESP-NOW AIR Mode (In future release)
+ESP-NOW enabled. ESP-NOW Mode makes the device invisible for non-ESP-NOW-enabled devices. You will not be able to change the config! You will have to manually erase the flash memory of the ESP32 and re-flash DroneBridge for ESP32 to get back into normal Wi-Fi Mode!
+
+#### ESP-NOW GND Mode (In future release)
+
+### Other Parameters
+
 -   `Wifi SSID`: Up to 31 characters long. WiFi must be at least WEP protected.
 -   `Wifi password`: Min. 8 characters, max 63 characters long. WiFi must be at least WEP encrypted. No support for unencrypted networks!
 -   `UART baud rate`: Same as you configured on your flight controller. Try baud rates at the lower end if you see data but your GCS is not showing any of it.
