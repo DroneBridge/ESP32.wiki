@@ -14,7 +14,7 @@ ESP32 will create a Wi-Fi Access Point to which other ground control stations ca
 
 #### WiFi Client Mode
 ESP32 will connect to the specified WiFi Access Point.   
-After 50 failed connection retries (~60 seconds) the ESP32 will temporarily switch to WiFi Access Point Mode with SSID `Failsafe DroneBridge ESP32` and password `dronebridge`. This mode allows you to check and change the configuration.  
+After 25 failed connection retries (~25 seconds) the ESP32 will temporarily switch to WiFi Access Point Mode with SSID `Failsafe DroneBridge ESP32` and password `dronebridge`. This mode allows you to check and change the configuration.  
 On reboot, the stored configuration will be loaded. This means if you do not save a new configuration and just press the reset button on the ESP32 or you power-cycle the board, the ESP32 will load the old config. and will try to connect the the specified access point once again.
 
 **In case of a UDP connection**, the ground station must send at least one packet (e.g. MAVLink heartbeat etc.) to the UDP port of the ESP32 to register as an endpoint. The ESP32 will then broadcast UDP messages to that packet's origin (port&ip).
