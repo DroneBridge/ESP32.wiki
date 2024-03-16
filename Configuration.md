@@ -18,6 +18,7 @@ ESP32 will connect to the specified WiFi Access Point. After 50 failed connectio
 **In case of a UDP connection**, the ground station must send at least one packet (e.g. MAVLink heartbeat etc.) to the UDP port of the ESP32 to register as an endpoint. The ESP32 will then broadcast UDP messages to that packet's origin (port&ip).
 Otherwise, the ESP32 will not be aware of the potential clients. The ESP32 on its own will not simply start broadcasting UDP messages.
 For QGroundControl a Server Address can be specified when setting up a UDP connection. Add the ESP32s IP and port there:
+
 ![grafik](https://github.com/DroneBridge/ESP32/assets/24637325/623bef8a-8784-407d-b087-7f13e9e510a3)
 
 
