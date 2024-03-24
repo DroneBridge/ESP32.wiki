@@ -5,6 +5,10 @@ Make sure your flight controller also uses 3.3V. Pixhawk flight controllers do h
 
 # Officially Supported Boards
 
+## Official DroneBridge for ESP32 Board
+
+Just connect the board to your flight controller using the provided cable.
+
 ## XIAO ESP32C3
 
 You can use any of the available pins for connecting your flight controller **except for the TX & RX labeled pins (D6 & D7)**.  
