@@ -45,9 +45,9 @@ ESP-NOW enabled. ESP-NOW Mode makes the device invisible for non-ESP-NOW-enabled
 
 Most options require a restart/reset of the ESP32 module
 
-# Parameters For Officialy Supported Hardware
-## Official ESP32C3 board HW v1.1 (with flow control)
-`UART TX Pin: 6`  
-`UART RX Pin: 7`  
-`UART RTS Pin: 5`  
-`UART CTS Pin: 4`  
+# Parameters For Officially Supported Hardware
+## Official DroneBridge for ESP32 Board HW v1.0
+`UART TX Pin: 5`  
+`UART RX Pin: 4`  
+`UART RTS Pin: 6`  
+`UART CTS Pin: 7`  
