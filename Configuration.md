@@ -62,8 +62,8 @@ Since telemetry is not generating a massive amount of packets/second you should 
 -   `UART TX Pin` & `UART RX Pin`: The pins you want to use for TX & RX (UART). Check the pin out of the manufacturer of your ESP32 device. You must enter the **GPIO number**. **Flight controller UART must be 3.3V or use an inverter.** If pins are the same for TX & RX the UART connection will not be established (UART remains closed).
 -   `RTS PIN Number` & `CTS PIN Number`: Set to different pins to enable UART HW flow control. Enter the **GPIO** pin number of the connected pin on your ESP32.
 -   `UART RTS Threshold`: Set any number of bytes between 0-127. It is used only when UART flow control is enabled.
--   `UART serial protocol`: MultiWii-based or MAVLink-based - configures the parser. MAVLink is transparent (no parsing - all kinds of data allowed as long as it is a continuous stream)
--   `Maximum Packet Size`: Only used with 'serial protocol' set to transparent or MAVLink. Maximum length of packet. **ESP-NOW only supports packets <250bytes**. The packet size will be capped/internally set to 250 bytes if specified higher.
+-   `UART serial protocol`: MultiWii-based, fully transparent (no parsing - all kinds of data allowed as long as it is a continuous stream) or MAVLink-based - configures the parser. With MAVLink the packets get aggregated till no more complete packet fits into the buffer. With MAVLink the ESP32 will also inject Radio Status messages into the telemetry stream so the GCS can see the telemetry radios RSSI in all modes.
+-   `Maximum Packet Size`: Only used with 'serial protocol' set to transparent or MAVLink. The maximum length of the packet. **ESP-NOW only supports packets <250bytes**. The packet size will be capped/internally set to 250 bytes if specified higher.
 -   `LTM frames per packet`: Buffer the specified number of packets and send them at once in one packet
 -   `Gateway IP address`: IPv4 address you want the ESP32 access point to have
 
