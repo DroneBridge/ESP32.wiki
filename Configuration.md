@@ -1,4 +1,4 @@
-## Webinterface
+## Web Interface
 1.  Connect to the wifi `DroneBridge ESP32` with password `dronebridge`
 2.  In your browser type: `dronebridge.local` (Chrome: `http://dronebridge.local`) or `192.168.2.1` into the address bar.
  **You might need to disable the cellular connection to force the browser to use the WiFi connection**
@@ -6,13 +6,24 @@
 
 ![DroneBridge for ESP32 web interface](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/dbesp32_webinterface.png)
 
-## Configuration Options
-### ESP32 Mode
+## ESP32 Modes
+DroneBridge for ESP32 supports the following modes:
 
-#### Access Point Mode
-ESP32 will create a Wi-Fi Access Point to which other ground control stations can connect.
+| DroneBridge for ESP32 Mode | Encryption | Description                                                                                                                                              | Notes                                                                                                                                                                      |
+|----------------------------|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| WiFi Access Point Mode     | WPA2 PSK   | ESP32 launches classic WiFi access point using 802.11b rates                                                                                             | Any WiFi device can connect                                                                                                                                                |
+| WiFi Client Mode           | min. WEP   | ESP32 connects to an existing WiFi access point. LR Mode supported                                                                                       | Encryption defined by access point. Multiple drones can connect to one AP and GCS. 802.11b rates                                                                           |
+| WiFi Access Point Mode LR  | WPA2 PSK   | ESP32 launches WiFi access point mode using espressifs LR mode                                                                                           | Only ESP32 LR Mode enabled devices can detect and connect to the access point. Data rate is reduced to 0.25Mbit. Range is greatly increased.                               |
+| ESP-NOW LR Mode GND        | AES256-GCM | ESP32 is able to receive ESP-NOW broadcast packets from any drone in the area and forwards them to the UART. Broadcasts to all AIR stations in the area. | Connectionless protocol. Data rate is reduced to 0.25Mbit. Range greatly increased compared to WiFi modes. Custom encrpytion mode for ESP-NOW broadcasts and protocol.     |
+| ESP-NOW LR Mode AIR        | AES256-GCM | ESP32 is able to receive ESP-NOW broadcast packets from any GCS in the area and forwards them to the UART. Broadcasts to all GND stations in the area.   | Connectionless protocol. Data reate is reduced to 0.25Mbit. Range is greatly increased compared to WiFi modes. Custom encryption mode for ESP-NOW broadcasts and protocol. |
 
-#### WiFi Client Mode
+### WiFi Access Point Mode
+<img src="https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/modes/DB_ESP32_Mode_WiFiAP.png" alt="DroneBridge for ESP32 WiFi Access Point Mode"> 
+ 
+ESP32 will create a Wi-Fi Access Point to which other ground control stations (GCS) can connect. UDP and TCP connections are accepted. All traffic is secured using WPA2-PSK.
+
+### WiFi Client Mode
+![DroneBridge for ESP32 WiFi Client Mode where multiple drones can connect to one access point and be controlled via one GCS using TCP or UDP](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/modes/DB_ESP32_Mode_WiFi_Client.png)  
 ESP32 will connect to the specified WiFi Access Point.   
 After 25 failed connection retries (~25 seconds) the ESP32 will temporarily switch to WiFi Access Point Mode with SSID `Failsafe DroneBridge ESP32` and password `dronebridge`. This mode allows you to check and change the configuration.  
 On reboot, the stored configuration will be loaded. This means if you do not save a new configuration and just press the reset button on the ESP32 or you power-cycle the board, the ESP32 will load the old config. and will try to connect the the specified access point once again.
@@ -23,13 +34,27 @@ For QGroundControl a Server Address can be specified when setting up a UDP conne
 
 ![grafik](https://github.com/DroneBridge/ESP32/assets/24637325/623bef8a-8784-407d-b087-7f13e9e510a3)
 
+Alternatively, you can manually add a UDP target via the web interface.
 
-#### ESP-NOW AIR Mode (In future release)
-ESP-NOW enabled. ESP-NOW Mode makes the device invisible for non-ESP-NOW-enabled devices. You will not be able to change the config! You will have to manually erase the flash memory of the ESP32 and re-flash DroneBridge for ESP32 to get back into normal Wi-Fi Mode!
+### WiFi Access Point Mode LR
+![DroneBridge for ESP32 WiFi Access Point LR Mode with longer range that supports only LR-enabled devices (devices that run DroneBridge for ESP32). On the ground a serial to USB adapter must be used to connect the GCS.](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/modes/DB_ESP32_Mode_WiFi_LR.png)  
+The same as the WiFi Access Point Mode only with espressifs' own LR mode enabled. This means that only other DroneBridge for ESP32 devices can see an connect to the access point (the access point is invisible to laptops and phones etc.). Thanks to LR mode the data rate is reduced and the max. possible range greatly increased. [Read more about it here!](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi.html#long-range-lr)  
+On the ground, an additional serial-to-USB adapter is necessary that connects to the configured UART of the GND ESP32. The GCS then receives the data via that serial device (e.g. COMx on Windows).
 
-#### ESP-NOW GND Mode (In future release)
+### ESP-NOW LR Mode GND & ESP-NOW LR Mode AIR
+![DroneBridge for ESP32 ESP-NOW Mode that can be used for drone swarms. Connectionless protocol with custom AES encryption. Requires ESP32s no UAV and ground.](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/modes/DB_ESP32_Mode_WiFi_ESPNOW.png)
 
-### Other Parameters
+DroneBridge for ESP32s`custom ESP-NOW implementation using ESP-NOW broadcast packets with an AES256-GCM encrypted payload.  
+Like with all LR modes it requires you to have ESP32 devices as AIR and GND unit and an serial-to-USB adapter to connect a GCS.  
+More robust mode compared to the WiFi LR Mode since the ESP-NOW protocol is connectionless. The specified WiFi password is used for encryption.  
+
+You will not be able to change the config once ESP-NOW mode is enabled since the web interface will be unavailable! Short press the boot button on the ESP32 to enable WiFi access point mode to be able to change settings.
+
+**Notes on security:** The AES-GCM encryption uses random IVs. If an attacker can listen to all of the traffic (encrypted using the same password), he has a 50% chance of decrypting/cracking your password after 2^48 packets.  
+For you, this means you should change your password from time to time to be on the secure side. Generally, changing the password every 2^32 packets is advised to reduce the probability of a successful decryption attack to 1 in 4 billion.  
+Since telemetry is not generating a massive amount of packets/second you should be fine :)
+
+### Other Configuration Options
 
 -   `Wifi SSID`: Up to 31 characters long. WiFi must be at least WEP protected.
 -   `Wifi password`: Min. 8 characters, max 63 characters long. WiFi must be at least WEP encrypted. No support for unencrypted networks!
@@ -38,9 +63,8 @@ ESP-NOW enabled. ESP-NOW Mode makes the device invisible for non-ESP-NOW-enabled
 -   `RTS PIN Number` & `CTS PIN Number`: Set to different pins to enable UART HW flow control. Enter the **GPIO** pin number of the connected pin on your ESP32.
 -   `UART RTS Threshold`: Set any number of bytes between 0-127. It is used only when UART flow control is enabled.
 -   `UART serial protocol`: MultiWii-based or MAVLink-based - configures the parser. MAVLink is transparent (no parsing - all kinds of data allowed as long as it is a continuous stream)
--   `Transparent packet size`: Only used with 'serial protocol' set to transparent/MAVLink. Length of UDP packets in transparent mode. **ESP-NOW only supports packets <250bytes**. The packet size will be capped/internally set to 250 bytes if specified higher.
+-   `Maximum Packet Size`: Only used with 'serial protocol' set to transparent or MAVLink. Maximum length of packet. **ESP-NOW only supports packets <250bytes**. The packet size will be capped/internally set to 250 bytes if specified higher.
 -   `LTM frames per packet`: Buffer the specified number of packets and send them at once in one packet
--   `MSP & LTM to same port`: **This feature is currently not implemented! And will be removed.** Parser can detect MSP and LTM frames. While the ESP32 will receive both on the same UART, it can send the MSP and LTM stream to different destination ports via UDP.
 -   `Gateway IP address`: IPv4 address you want the ESP32 access point to have
 
 Most options require a restart/reset of the ESP32 module
