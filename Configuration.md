@@ -1,5 +1,5 @@
 ## Web Interface
-1.  Connect to the wifi `DroneBridge ESP32` with password `dronebridge`
+1.  Connect to the wifi `DroneBridge for ESP32` with password `dronebridge`
 2.  In your browser type: `dronebridge.local` (Chrome: `http://dronebridge.local`) or `192.168.2.1` into the address bar.
  **You might need to disable the cellular connection to force the browser to use the WiFi connection**
 3.  Configure as you please and hit `save`
