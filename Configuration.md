@@ -6,16 +6,23 @@
 
 ![DroneBridge for ESP32 web interface](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/dbesp32_webinterface.png)
 
+
+## Parameters For Official DroneBridge for ESP32 Board HW v1.0 & HW v1.1
+`UART TX Pin: 5`  
+`UART RX Pin: 4`  
+`UART RTS Pin: 6`  
+`UART CTS Pin: 7`  
+
 ## ESP32 Modes
 DroneBridge for ESP32 supports the following modes:
 
-| DroneBridge for ESP32 Mode | Encryption | Description                                                                                                                                              | Notes                                                                                                                                                                      |
-|----------------------------|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| WiFi Access Point Mode     | WPA2 PSK   | ESP32 launches classic WiFi access point using 802.11b rates                                                                                             | Any WiFi device can connect                                                                                                                                                |
-| WiFi Client Mode           | min. WEP   | ESP32 connects to an existing WiFi access point. LR Mode supported                                                                                       | Encryption defined by access point. Multiple drones can connect to one AP and GCS. 802.11b rates                                                                           |
-| WiFi Access Point Mode LR  | WPA2 PSK   | ESP32 launches WiFi access point mode using espressifs LR mode                                                                                           | Only ESP32 LR Mode enabled devices can detect and connect to the access point. Data rate is reduced to 0.25Mbit. Range is greatly increased.                               |
-| ESP-NOW LR Mode GND        | AES256-GCM | ESP32 is able to receive ESP-NOW broadcast packets from any drone in the area and forwards them to the UART. Broadcasts to all AIR stations in the area. | Connectionless protocol. Data rate is reduced to 0.25Mbit. Range greatly increased compared to WiFi modes. Custom encrpytion mode for ESP-NOW broadcasts and protocol.     |
-| ESP-NOW LR Mode AIR        | AES256-GCM | ESP32 is able to receive ESP-NOW broadcast packets from any GCS in the area and forwards them to the UART. Broadcasts to all GND stations in the area.   | Connectionless protocol. Data reate is reduced to 0.25Mbit. Range is greatly increased compared to WiFi modes. Custom encryption mode for ESP-NOW broadcasts and protocol. |
+| MavLink Index | DroneBridge for ESP32 Mode | Encryption | Description                                                                                                                                              | Notes                                                                                                                                                                      |
+|---------------|----------------------------|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1             | WiFi Access Point Mode     | WPA2 PSK   | ESP32 launches classic WiFi access point using 802.11b rates                                                                                             | Any WiFi device can connect                                                                                                                                                |
+| 2             | WiFi Client Mode           | min. WEP   | ESP32 connects to an existing WiFi access point. LR Mode supported                                                                                       | Encryption defined by access point. Multiple drones can connect to one AP and GCS. 802.11b rates                                                                           |
+| 3             | WiFi Access Point Mode LR  | WPA2 PSK   | ESP32 launches WiFi access point mode using espressifs LR mode                                                                                           | Only ESP32 LR Mode enabled devices can detect and connect to the access point. Data rate is reduced to 0.25Mbit. Range is greatly increased.                               |
+| 4             | ESP-NOW LR Mode GND        | AES256-GCM | ESP32 is able to receive ESP-NOW broadcast packets from any drone in the area and forwards them to the UART. Broadcasts to all AIR stations in the area. | Connectionless protocol. Data rate is reduced to 0.25Mbit. Range greatly increased compared to WiFi modes. Custom encrpytion mode for ESP-NOW broadcasts and protocol.     |
+| 5             | ESP-NOW LR Mode AIR        | AES256-GCM | ESP32 is able to receive ESP-NOW broadcast packets from any GCS in the area and forwards them to the UART. Broadcasts to all GND stations in the area.   | Connectionless protocol. Data reate is reduced to 0.25Mbit. Range is greatly increased compared to WiFi modes. Custom encryption mode for ESP-NOW broadcasts and protocol. |
 
 ### WiFi Access Point Mode
 <img src="https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/modes/DB_ESP32_Mode_WiFiAP.png" alt="DroneBridge for ESP32 WiFi Access Point Mode"> 
@@ -68,10 +75,3 @@ Since telemetry is not generating a massive amount of packets/second you should 
 -   `Gateway IP address`: IPv4 address you want the ESP32 access point to have
 
 Most options require a restart/reset of the ESP32 module
-
-# Parameters For Officially Supported Hardware
-## Official DroneBridge for ESP32 Board HW v1.0
-`UART TX Pin: 5`  
-`UART RX Pin: 4`  
-`UART RTS Pin: 6`  
-`UART CTS Pin: 7`  
