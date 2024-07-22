@@ -7,8 +7,7 @@ These boards are very low in price, have everything you need and are also very s
 
 * [Official board for DroneBridge for ESP32](https://www.ebay.de/itm/116111278197) - spares from first and second batch, pre-installed and ready for use  
 currently shipping to EU only - contact seller for non-EU shipping options
-
-![drwdb_esp32c3_hw_11_drawing_s](https://github.com/user-attachments/assets/b846e0fe-f966-4b4c-92cf-f9b43a82d690)
+<img src="https://github.com/user-attachments/assets/b846e0fe-f966-4b4c-92cf-f9b43a82d690" alt="DroneBridge official board drawing" height="500"> 
 
 ## Other official options
 * [Seeed Studio XIAO ESP32C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) + [External antenna](https://www.seeedstudio.com/2-4GHz-2-81dBi-Antenna-for-XIAO-ESP32C3-p-5475.html) for more range.
