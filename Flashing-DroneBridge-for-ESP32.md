@@ -30,7 +30,8 @@ An example is given here for release v1.4 and an **ESP32C3**:
 
 ## ESP-Tool (console)
 
-1. [Install esptool.py via pip](https://docs.espressif.com/projects/esptool/en/latest/esp32)
+1. [Install esptool.py via pip](https://docs.espressif.com/projects/esptool/en/latest/esp32)    
+In windows use `python -m esptool ...` instead of `esptool.py ...` with the follownig commands 
 2. Erase the flash first with `esptool.py -p COM4 erase_flash` (may not be necessary with all releases, but prevents issues)
 3. Change to the extracted esp32c3 folder (the pre-compiled release files of DroneBridge for ESP32 you downloaded from github)
 4. Run the flashing command that came with the release binaries for the esp32c3. It may look something like:  
