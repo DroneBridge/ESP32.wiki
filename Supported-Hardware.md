@@ -9,10 +9,6 @@ These boards are very low in price, have everything you need and are also very s
 currently shipping to EU only - contact seller for non-EU shipping options
 <img src="https://github.com/user-attachments/assets/b846e0fe-f966-4b4c-92cf-f9b43a82d690" alt="DroneBridge official board drawing" height="500"> 
 
-## Other official options
-* [Seeed Studio XIAO ESP32C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) + [External antenna](https://www.seeedstudio.com/2-4GHz-2-81dBi-Antenna-for-XIAO-ESP32C3-p-5475.html) for more range.
-
-
 # Other Boards that might work as well but are not supported officially and will not receive any support from the main developer
 
 Other non-tested boards that will likely work:
@@ -20,6 +16,7 @@ Other non-tested boards that will likely work:
 * ESP32-C3-DevKitM-1
 * TinyPICO - ESP32 Development Board - V2
 * Adafruit HUZZAH32 – ESP32 Feather Board
+* Seeed Studio XIAO ESP32C3
 
 Other ESP boards are very likely to work as well. You don't need any additional PSRAM. You will need a USB to serial adapter for flashing the firmware if your ESP32 board does not come with one. Follow the instructions of the board manufacturer when it comes to wiring the power supply lines. Some modules do not like an external 5V power input connected in addition to a USB at the same time.
 
