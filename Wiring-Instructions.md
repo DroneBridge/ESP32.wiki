@@ -54,7 +54,14 @@ Coming soon! Just connect via USB-C!
 
 Connect the FTDI adapter to the ESP32 and configure GPIO pins accordingly via the web interface
 
-## Using the onboard USB-C connector (Officially supported boards only)
+## Using the onboard USB-C connector 
+**Officially supported boards and boards with USB connector connected to the USB-JTAG interface of the ESP32 only**
 
-Flash the special version of DroneBridge for ESP32 ... More coming soon.
+Flash the experimental version of DroneBridge for ESP32 with the suffix `USBSerial`. This will output all data received via the radio link to the USB port (USB-JTAG interface). Not all ESP32 modules and boards are compatible. Boards with two USB-Ports will work as well as the XIAO ESP32 board series.    
+No need for a Serial-to-USB/FTDI adapter in this case!
+
+**Known Issues:** When the connection is closed by the GCS then the ground-ESP32 has to be rebooted so the GCS can open another connection to the ESP32. The reason for that is that the DTS & RTS lane of the USB is set to low when disconnection happens. This will set the ESP32 into download mode preventing a proper restart of the firmware. This could be fixed by the GCS however, it is not implemented.
+
+ ... More info coming soon.
+
 
