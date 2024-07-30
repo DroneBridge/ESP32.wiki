@@ -62,6 +62,29 @@ You will not be able to change the config once ESP-NOW mode is enabled since the
 For you, this means you should change your password from time to time to be on the secure side. Generally, changing the password every 2^32 packets is advised to reduce the probability of a successful decryption attack to 1 in 4 billion.  
 Since telemetry is not generating a massive amount of packets/second you should be fine :)
 
+#### Configuration
+Configure the ESP32 devices the following way depending on their role.    
+**Recommendation: the web interface will not be available in ESP-NOW mode. It is recommended that the serial configuration be first tested using `WiFi Client Mode` or `WiFi Access Point Mode`. So first make sure you have a working setup when using a standalone ESP32 in Client or AP mode, then add the second ESP32 and configure both in ESP-NOW mode.**
+
+#### Drone Configuration
+* Mode: `ESP-NOW LR Mode AIR`
+* Define a secure password - SSID is ignored (all ESP32s must share the same password)
+* Set the channel to a number between 1-11 (all ESP32s must share the same channel)
+* Set the TX & RX pin according to your configuration (official ESP32C3 board: TX=5, RX=4) and optionally the RTS & CTS pin if flow control shall be used
+* Set the serial protocol according to your needs. (for MAVLink the max. packet size shall be >=64 bytes)
+
+Save the settings and trigger a reboot!
+
+#### Ground Configuration
+* Mode: `ESP-NOW LR Mode GND`
+* Define a secure password - SSID is ignored (all ESP32s must share the same password)
+* Set the channel to a number between 1-11 (all ESP32s must share the same channel)
+* Set the TX & RX pin according to your configuration. Set with the default firmware you need to connect a UART to USB adapter to the ESP32. Define the pins used for the connection here. If you are running the experimental `USBSerial` firmware, you will not be able to see these options since all serial data is sent via the USB port.
+* Set the serial protocol according to your needs. (for MAVLink the max. packet size shall be >=64 bytes)
+
+
+Save the settings and trigger a reboot!
+
 ### Other Configuration Options
 
 -   `Wifi SSID`: Up to 31 characters long. WiFi must be at least WEP protected.
