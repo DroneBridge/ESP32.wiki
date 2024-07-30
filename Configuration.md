@@ -37,8 +37,12 @@ DroneBridge for ESP32 supports the following modes:
 ESP32 will create a Wi-Fi Access Point to which other ground control stations (GCS) can connect. UDP and TCP connections are accepted. All traffic is secured using WPA2-PSK.
 
 #### Configuration
-A single ESP32 is used and connected via the UART serial interface to the flight controller. Set the Mode to `WiFi Access Point Mode` and define an SSID and password for the access point. Define the correct pins (for official boards see above) and baud rate for the UART serial interface to the flight controller.    
-Set the desired protocol and packet size. Save the settings and restart the ESP32. After that, you are able to connect to the access point using WiFi. Once connected open the GCS and connect via UDP or TCP to the ESP32s IP address (default is 192.168.2.1 if not defined otherwise in the web interface)
+A single ESP32 is used and connected via the UART serial interface to the flight controller. 
+* Set the Mode to `WiFi Access Point Mode` and define an SSID and password for the access point. 
+* Define the correct pins (for official boards see above) and baud rate for the UART serial interface to the flight controller.    
+* Set the desired protocol and packet size. 
+
+Save the settings and restart the ESP32. After that, you are able to connect to the access point using WiFi. Once connected open the GCS and connect via UDP or TCP to the ESP32s IP address (default is 192.168.2.1 if not defined otherwise in the web interface)
 
 ### WiFi Client Mode
 ![DroneBridge for ESP32 WiFi Client Mode where multiple drones can connect to one access point and be controlled via one GCS using TCP or UDP](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/modes/DB_ESP32_Mode_WiFi_Client.png)  
@@ -54,7 +58,7 @@ Alternatively, you can manually add a UDP target via the web interface.
 
 ### WiFi Access Point Mode LR
 ![DroneBridge for ESP32 WiFi Access Point LR Mode with longer range that supports only LR-enabled devices (devices that run DroneBridge for ESP32). On the ground a serial to USB adapter must be used to connect the GCS.](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/modes/DB_ESP32_Mode_WiFi_LR.png)  
-The same as the WiFi Access Point Mode only with espressifs' own LR mode enabled. This means that only other DroneBridge for ESP32 devices can see an connect to the access point (the access point is invisible to laptops and phones etc.). Thanks to LR mode the data rate is reduced and the max. possible range greatly increased. [Read more about it here!](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi.html#long-range-lr)  
+The same as the WiFi Access Point Mode only with espressifs' own LR mode enabled. This means that only other DroneBridge for ESP32 devices can see and connect to the access point (the access point is invisible to laptops and phones etc.). Thanks to LR mode the data rate is reduced and the max. possible range greatly increased. [Read more about it here!](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi.html#long-range-lr)  
 On the ground, an additional serial-to-USB adapter is necessary that connects to the configured UART of the GND ESP32. The GCS then receives the data via that serial device (e.g. COMx on Windows).
 
 ### ESP-NOW LR Mode GND & ESP-NOW LR Mode AIR
