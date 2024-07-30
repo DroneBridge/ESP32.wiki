@@ -13,6 +13,11 @@
 `UART RTS Pin: 6`  
 `UART CTS Pin: 7`  
 
+## Resetting the ESP32
+If you made a configuration error and want to reset the settings of the ESP32 you can do so using the BOOT Button in the release v2.0 and onwards.    
+* A short press/click of the boot button will reset the Mode and WiFi settings of the ESP32 to Access Point mode with `dronebridge` as the password. That way you can check the configuration.    
+* A long press (>1.8s) of the boot button will reset all settings back to defaults. The WiFi Access Point password is `dronebridge`. 
+
 ## ESP32 Modes
 DroneBridge for ESP32 supports the following modes:
 
@@ -24,17 +29,20 @@ DroneBridge for ESP32 supports the following modes:
 | 4             | ESP-NOW LR Mode AIR        | AES256-GCM | ESP32 is able to receive ESP-NOW broadcast packets from any GCS in the area and forwards them to the UART. Broadcasts to all GND stations in the area.   | Connectionless protocol. Data reate is reduced to 0.25Mbit. Range is greatly increased compared to WiFi modes. Custom encryption mode for ESP-NOW broadcasts and protocol. |
 | 5             | ESP-NOW LR Mode GND        | AES256-GCM | ESP32 is able to receive ESP-NOW broadcast packets from any drone in the area and forwards them to the UART. Broadcasts to all AIR stations in the area. | Connectionless protocol. Data rate is reduced to 0.25Mbit. Range greatly increased compared to WiFi modes. Custom encrpytion mode for ESP-NOW broadcasts and protocol.     |
 
+## Detailed Configuration Options
 
 ### WiFi Access Point Mode
 <img src="https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/modes/DB_ESP32_Mode_WiFiAP.png" alt="DroneBridge for ESP32 WiFi Access Point Mode"> 
  
 ESP32 will create a Wi-Fi Access Point to which other ground control stations (GCS) can connect. UDP and TCP connections are accepted. All traffic is secured using WPA2-PSK.
 
+#### Configuration
+A single ESP32 is used and connected via the UART serial interface to the flight controller. Set the Mode to `WiFi Access Point Mode` and define an SSID and password for the access point. Define the correct pins (for official boards see above) and baud rate for the UART serial interface to the flight controller.    
+Set the desired protocol and packet size. Save the settings and restart the ESP32. After that, you are able to connect to the access point using WiFi. Once connected open the GCS and connect via UDP or TCP to the ESP32s IP address (default is 192.168.2.1 if not defined otherwise in the web interface)
+
 ### WiFi Client Mode
 ![DroneBridge for ESP32 WiFi Client Mode where multiple drones can connect to one access point and be controlled via one GCS using TCP or UDP](https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/modes/DB_ESP32_Mode_WiFi_Client.png)  
-ESP32 will connect to the specified WiFi Access Point.   
-After 25 failed connection retries (~25 seconds) the ESP32 will temporarily switch to WiFi Access Point Mode with SSID `Failsafe DroneBridge ESP32` and password `dronebridge`. This mode allows you to check and change the configuration.  
-On reboot, the stored configuration will be loaded. This means if you do not save a new configuration and just press the reset button on the ESP32 or you power-cycle the board, the ESP32 will load the old config. and will try to connect the the specified access point once again.
+ESP32 will try to connect to the specified WiFi Access Point.   
 
 **In case of a UDP connection**, the ground station must send at least one packet (e.g. MAVLink heartbeat etc.) to the UDP port of the ESP32 to register as an endpoint. The ESP32 will then broadcast UDP messages to that packet's origin (port&ip).
 Otherwise, the ESP32 will not be aware of the potential clients. The ESP32 on its own will not simply start broadcasting UDP messages.
