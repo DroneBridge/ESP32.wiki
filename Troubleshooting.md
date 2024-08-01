@@ -6,7 +6,7 @@ You have the following options for resetting your ESP32:
 * You can long-press the boot button on your ESP32 to force a complete reset of all settings to default settings incl. reboot.
 
 ## The web interface is not loading
-* Try typing the esp32's IP (AP mode it is `http://192.168.2.1`) directly instead of `dronebridge.local`
+* Try typing the ESP32's IP (AP mode it is `http://192.168.2.1`) directly instead of `dronebridge.local`
 * On some Lenovo notebooks you seem only to be able to connect to the ESP32 access points website if you deactivate Bluetooth
 
 ## See no data in my ground station
@@ -14,3 +14,4 @@ You have the following options for resetting your ESP32:
 2. In client mode and UDP enabled the ground station must send a UDP packet to the ESP32 to be able to receive UDP data (see configuration wiki page)
 3. Make sure your baud rates are aligned
 4. Try a TCP connection
+5. DroneBridge for ESP32 only supports continuous streams of data. It will only send a packet over the air when the defined packet size is reached (default is 64 bytes - see web interface config). Packets may be shorter when using MAVLink as a protocol.
