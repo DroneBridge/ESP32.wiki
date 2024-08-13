@@ -1,4 +1,5 @@
 Different examples on how to build a DroneBridge for ESP32 ground station that uses the ESP-NOW protocol and the official hardware boards. 
+
 <img src="https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/GNDStations.jpg" alt="Different types of groudn stations for DroneBridge for ESP32 featuring external antennas" height="500px">
 
 # Differences
@@ -13,6 +14,8 @@ The case is optimized for M3 screws and 3D printers.
 <img src="https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/Render_GND_Big.png" alt="DroneBridge for ESP32 ground unit with external RP-SMA antenna and FTDI adapter - render top view" width="600px">
 
 <img src="https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/Render_GND_Big_Closed.png" alt="DroneBridge for ESP32 ground unit with external RP-SMA antenna and FTDI adapter - render bottom view showing settings reset button and reboot button" width="600px">
+
+<img src="https://raw.githubusercontent.com/DroneBridge/ESP32/master/wiki/Open_Big_GNDStations.jpg" alt="DroneBridge for ESP32 ground unit with external RP-SMA antenna and FTDI adapter - open 3D printed case showing the wiring connection to the official DroneBridge for ESP32 board" width="600px">
 
 # USBSerial Interface - RP-SMA Antenna
 This design is similar to the one above. The sole difference is the absence of the additional FTDI adapter. This means that the special firmware `USBSerial` needs to be flashed. This firmware flavour will use the onboard USB/JTAG interface to send and receive data. The onboard UART on the TELEM1 port is deactivated and unused.    
