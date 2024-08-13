@@ -5,7 +5,7 @@ Since there are so many options, only a small amount of boards can officially be
 The following boards are officially supported and only these boards will receive support from the developer team.
 These boards are very low in price, have everything you need and are also very small. Perfect for use on any drone.   
 
-* [Official board for DroneBridge for ESP32](https://www.ebay.de/itm/116111278197) - spares from first and second batch, pre-installed and ready for use  
+* [Official board for DroneBridge for ESP32](https://www.ebay.com/itm/116227992460) - spares from first and second batch, pre-installed and ready for use  
 currently shipping to EU only - contact seller for non-EU shipping options
 <img src="https://github.com/user-attachments/assets/b846e0fe-f966-4b4c-92cf-f9b43a82d690" alt="DroneBridge official board drawing" height="500"> 
 
