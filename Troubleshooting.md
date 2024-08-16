@@ -13,7 +13,7 @@ You have the following options for resetting your ESP32:
 * Try typing the ESP32's IP (AP mode it is `http://192.168.2.1`) directly instead of `dronebridge.local`
 * On some Lenovo notebooks you seem only to be able to connect to the ESP32 access points website if you deactivate Bluetooth
 
-## See no data in my ground station
+## I see no data in my ground station
 1. Check the `UART received bytes` indicator in the web interface. If it is not showing data, then your wiring or your UART config is wrong
 2. With the ESP32 in WiFi client mode and in case you want to use a UDP connection between ESP32 and the GCS: The GCS must send a UDP packet to the ESP32 to register and to be able to receive UDP data [(see configuration page for QGroundControl)](https://github.com/DroneBridge/ESP32/wiki/Configure-Ground-Station-&-Drone#qgroundcontrol--px4). Alternatively go to the web interface and click the button to manually add a custom UDP target. Enter the PORT and IP of your GCS when being asked. [See the docs in the Wiki](https://github.com/DroneBridge/ESP32/wiki/Configuration#wifi-client-mode). Alternatively, try TCP.
 3. Make sure your baud rates are aligned
