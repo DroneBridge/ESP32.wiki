@@ -1,5 +1,6 @@
 ## The ESP32 is not connecting to my access point
-The ESP32 must be set to WiFi client mode. The access point must support 801.11b mode (sometimes also referred to as "legacy mode" - lower data rate but more range). The access point must have encryption enabled (min. WEP). If in doubt reset the ESP32 to defaults and re-configure.
+The ESP32 must be set to WiFi client mode. The access point must support 801.11b mode (sometimes also referred to as "legacy mode" - lower data rate but more range). The access point must have encryption enabled (min. WEP). The ESP32 can only connect to 2.4GHz networks.
+If in doubt reset the ESP32 to defaults and re-configure.
 
 ## I am locked out. How do I reset my ESP32 running DroneBridge
 There may be cases where you locked yourself out of the system & web interface. This may be the case when you no longer remember the access point password, ESP32 is configured as a WiFi client and the access point it tries to connect to is unavailable or when you have enabled an LR mode (WiFi or ESP-NOW).  
